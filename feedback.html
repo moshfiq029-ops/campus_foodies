@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Feedback | Campus Foodies</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="feedback.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Campus<span>Foodies.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#restaurants">Restaurants</a>
+            <a href="feedback.html">Feedback</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="#" class="login-btn">Login</a>
+            <a href="#" class="signup-btn">Sign Up</a>
+        </div>
+    </header>
+
+    <main class="feedback-container">
+
+        <div class="page-heading">
+            <h1>Share Your Experience</h1>
+            <p>Your feedback helps students make better food choices.</p>
+        </div>
+
+        <!-- Feedback Tabs -->
+        <div class="feedback-tabs">
+            <button class="tab-btn active" data-tab="review">
+                Write a Review
+            </button>
+
+            <button class="tab-btn" data-tab="complaint">
+                Report a Problem
+            </button>
+        </div>
+
+        <!-- Review Form -->
+        <section class="feedback-form active" id="review">
+
+            <h2>Restaurant Review</h2>
+            <p class="form-description">
+                Tell other students about your dining experience.
+            </p>
+
+            <form id="reviewForm">
+
+                <div class="form-group">
+                    <label for="reviewRestaurant">Restaurant Name</label>
+
+                    <select id="reviewRestaurant" required>
+                        <option value="">Select Restaurant</option>
+                        <option value="Food Corner">Food Corner</option>
+                        <option value="Campus Cafe">Campus Cafe</option>
+                        <option value="Spice House">Spice House</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Overall Rating</label>
+
+                    <div class="star-rating" id="starRating">
+                        <button type="button" data-rating="1">★</button>
+                        <button type="button" data-rating="2">★</button>
+                        <button type="button" data-rating="3">★</button>
+                        <button type="button" data-rating="4">★</button>
+                        <button type="button" data-rating="5">★</button>
+                    </div>
+
+                    <input type="hidden" id="ratingValue" value="0">
+
+                    <small id="ratingMessage">Select your rating</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodQuality">Food Quality</label>
+
+                    <select id="foodQuality" required>
+                        <option value="">Select Rating</option>
+                        <option>Excellent</option>
+                        <option>Good</option>
+                        <option>Average</option>
+                        <option>Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hygiene">Food Hygiene</label>
+
+                    <select id="hygiene" required>
+                        <option value="">Select Rating</option>
+                        <option>Excellent</option>
+                        <option>Good</option>
+                        <option>Average</option>
+                        <option>Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service Quality</label>
+
+                    <select id="service" required>
+                        <option value="">Select Rating</option>
+                        <option>Excellent</option>
+                        <option>Good</option>
+                        <option>Average</option>
+                        <option>Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewText">Your Experience</label>
+
+                    <textarea
+                        id="reviewText"
+                        rows="5"
+                        placeholder="Write about your experience..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Review
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Complaint Form -->
+        <section class="feedback-form" id="complaint">
+
+            <h2>Report a Food Safety Problem</h2>
+
+            <p class="form-description">
+                Help us identify and address restaurant-related problems.
+            </p>
+
+            <form id="complaintForm">
+
+                <div class="form-group">
+                    <label for="complaintRestaurant">Restaurant Name</label>
+
+                    <select id="complaintRestaurant" required>
+                        <option value="">Select Restaurant</option>
+                        <option value="Food Corner">Food Corner</option>
+                        <option value="Campus Cafe">Campus Cafe</option>
+                        <option value="Spice House">Spice House</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="problemType">Problem Category</label>
+
+                    <select id="problemType" required>
+                        <option value="">Select Problem</option>
+                        <option>Foreign Object in Food</option>
+                        <option>Unhygienic Food Preparation</option>
+                        <option>Expired or Spoiled Food</option>
+                        <option>Dirty Restaurant Environment</option>
+                        <option>Overcharging or Billing Issue</option>
+                        <option>Staff Misbehavior</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="incidentDate">Incident Date</label>
+
+                    <input
+                        type="date"
+                        id="incidentDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="foodItem">Food Item (Optional)</label>
+
+                    <input
+                        type="text"
+                        id="foodItem"
+                        placeholder="Example: Chicken Biryani"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintText">Describe the Problem</label>
+
+                    <textarea
+                        id="complaintText"
+                        rows="5"
+                        placeholder="Explain what happened..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="evidence">Upload Evidence (Optional)</label>
+
+                    <input
+                        type="file"
+                        id="evidence"
+                        accept="image/*"
+                    >
+
+                    <small>
+                        Upload a relevant photo of the problem.
+                    </small>
+
+                    <img
+                        id="evidencePreview"
+                        class="evidence-preview"
+                        alt="Evidence preview"
+                    >
+                </div>
+
+                <p class="privacy-note">
+                    Your complaint will be reviewed by the authorized
+                    food safety monitoring team.
+                </p>
+
+                <button type="submit" class="submit-btn">
+                    Submit Complaint
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h2>Campus<span>Foodies.</span></h2>
+        <p>Good food. Honest reviews. Better campus experiences.</p>
+        <p class="copyright">© 2026 Campus Foodies.</p>
+    </footer>
+
+    <script src="feedback.js"></script>
+<script src="JavaScript/feedback.js"></script>
+</body>
+</html>

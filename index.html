@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Foodies | Discover Good Food</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="#" class="logo">Campus<span>Foodies.</span></a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#restaurants">Restaurants</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="#" class="login-btn">Login</a>
+            <a href="#" class="signup-btn">Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <span class="tagline">GOOD FOOD. HONEST REVIEWS.</span>
+
+            <h1>
+                Discover the Best Food
+                <span>Around Your Campus.</span>
+            </h1>
+
+            <p>
+                Find your favourite restaurants, explore delicious food
+                and discover honest reviews from fellow students.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search restaurants or food..."
+                >
+                <button id="searchBtn">Search</button>
+            </div>
+
+            <div class="hero-features">
+                <span>✓ Honest Reviews</span>
+                <span>✓ Trusted Restaurants</span>
+                <span>✓ Food Safety Updates</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories section" id="categories">
+
+        <div class="section-title">
+            <h2>Explore Categories</h2>
+            <p>What are you craving today?</p>
+        </div>
+
+        <div class="category-list">
+            <div class="category-card">
+                <span>🍚</span>
+                <h3>Rice & Biryani</h3>
+            </div>
+
+            <div class="category-card">
+                <span>🍔</span>
+                <h3>Burgers</h3>
+            </div>
+
+            <div class="category-card">
+                <span>🍕</span>
+                <h3>Pizza</h3>
+            </div>
+
+            <div class="category-card">
+                <span>🍜</span>
+                <h3>Noodles</h3>
+            </div>
+
+            <div class="category-card">
+                <span>🥤</span>
+                <h3>Drinks</h3>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Restaurants -->
+    <section class="restaurants section" id="restaurants">
+
+        <div class="section-title restaurant-heading">
+            <div>
+                <h2>Popular Restaurants</h2>
+                <p>Discover places students love.</p>
+            </div>
+
+            <a href="#" class="view-all">View All →</a>
+        </div>
+
+       
+<div class="restaurant-list" id="restaurantList">
+
+    <!-- Food Corner -->
+    <a href="restaurant-details.html?restaurant=food-corner"
+       class="restaurant-card">
+
+        <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600"
+            alt="Food Corner"
+        >
+
+        <div class="restaurant-info">
+            <h3>Food Corner</h3>
+            <p>Rice • Biryani • Fast Food</p>
+
+            <div class="restaurant-meta">
+                <span>⭐ 4.5</span>
+                <span class="safe">● Good Status</span>
+            </div>
+        </div>
+    </a>
+
+    <!-- Campus Cafe -->
+    <a href="restaurant-details.html?restaurant=campus-cafe"
+       class="restaurant-card">
+
+        <img
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600"
+            alt="Campus Cafe"
+        >
+
+        <div class="restaurant-info">
+            <h3>Campus Cafe</h3>
+            <p>Burgers • Pizza • Snacks</p>
+
+            <div class="restaurant-meta">
+                <span>⭐ 4.2</span>
+                <span class="warning">● Needs Review</span>
+            </div>
+        </div>
+    </a>
+
+    <!-- Spice House -->
+    <a href="restaurant-details.html?restaurant=spice-house"
+       class="restaurant-card">
+
+        <img
+            src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600"
+            alt="Spice House"
+        >
+
+        <div class="restaurant-info">
+            <h3>Spice House</h3>
+            <p>Chinese • Thai • Noodles</p>
+
+            <div class="restaurant-meta">
+                <span>⭐ 4.7</span>
+                <span class="safe">● Good Status</span>
+            </div>
+        </div>
+    </a>
+
+</div>
+
+
+<!-- <a href="restaurant-details.html" class="restaurant-card">                <img
+                    src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600"
+                    alt="Restaurant interior"
+                > -->
+
+                <!-- <div class="restaurant-info">
+                    <h3>Spice House</h3>
+                    <p>Chinese • Thai • Noodles</p>
+
+                    <div class="restaurant-meta">
+                        <span>⭐ 4.7</span>
+                        <span class="safe">● Good Status</span>
+                    </div> -->
+                </div>
+            </div>
+
+        </div>
+
+        <p id="noResults" class="no-results">
+            No matching restaurants found.
+        </p>
+
+    </section>
+
+    <!-- Review CTA -->
+    <section class="review-section" id="about">
+        <h2>Your Experience Matters!</h2>
+
+        <p>
+            Share your food experience and help other students
+            make better dining decisions.
+        </p>
+
+        <a href="#" class="signup-btn">Share Your Review</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>Campus<span>Foodies.</span></h2>
+
+        <p>Good food. Honest reviews. Better campus experiences.</p>
+
+        <p class="copyright">
+            © 2026 Campus Foodies. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>

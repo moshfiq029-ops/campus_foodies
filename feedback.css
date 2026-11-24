@@ -1,0 +1,181 @@
+
+.feedback-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    color: #777;
+}
+
+/* Tabs */
+
+.feedback-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.tab-btn.active {
+    background: #f47b20;
+    color: white;
+    border-color: #f47b20;
+}
+
+/* Forms */
+
+.feedback-form {
+    display: none;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 50px;
+}
+
+.feedback-form.active {
+    display: block;
+}
+
+.feedback-form h2 {
+    margin-bottom: 10px;
+}
+
+.form-description {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #f47b20;
+}
+
+.form-group small {
+    display: block;
+    color: #888;
+    margin-top: 8px;
+}
+
+/* Star Rating */
+
+.star-rating {
+    display: flex;
+    gap: 8px;
+}
+
+.star-rating button {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.star-rating button.selected {
+    color: #f4ad20;
+}
+
+/* Submit Button */
+
+.submit-btn {
+    background: #f47b20;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.submit-btn:hover {
+    background: #d9630e;
+}
+
+/* Evidence Preview */
+
+.evidence-preview {
+    display: none;
+    max-width: 250px;
+    max-height: 200px;
+    object-fit: contain;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+/* Privacy */
+
+.privacy-note {
+    background: #fff5e9;
+    color: #8a5a20;
+    padding: 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .feedback-form {
+        padding: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .tab-btn {
+        font-size: 13px;
+        padding: 12px 5px;
+    }
+}
