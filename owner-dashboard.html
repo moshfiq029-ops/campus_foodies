@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Owner Portal | Campus Food Safety & Monitoring</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <!-- Top Institutional Navbar -->
+    <nav class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500 p-2 rounded-lg text-slate-900">
+                    <i class="fas fa-store text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-wide">CampusSafe<span class="text-emerald-400">Food</span></span>
+                    <span class="hidden sm:inline-block text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded ml-2 border border-amber-500/30">Restaurant Partner Portal</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 text-sm text-slate-300">
+                    <i class="fas fa-utensils text-emerald-400"></i>
+                    <span>Campus Dine Restaurant (Gate 2)</span>
+                </div>
+                <a href="auth.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Authority Compliance & Status Header -->
+    <div class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <h1 class="text-2xl font-bold text-slate-900">Campus Dine Restaurant</h1>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full border border-emerald-200">
+                            <i class="fas fa-check-circle mr-1"></i> Authority Approved
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Trade License: #TL-994820 • Registered under University Food Safety Board</p>
+                </div>
+
+                <!-- Quick KPI Cards -->
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] uppercase font-bold text-slate-400">Safety Grade</span>
+                        <span class="text-lg font-extrabold text-emerald-600">Grade A (92%)</span>
+                    </div>
+                    <div class="bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] uppercase font-bold text-slate-400">Active Offers</span>
+                        <span id="kpi-offers" class="text-lg font-extrabold text-slate-800">1 Active</span>
+                    </div>
+                    <div class="bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+                        <span class="block text-[11px] uppercase font-bold text-slate-400">Open Complains</span>
+                        <span class="text-lg font-extrabold text-rose-600">1 Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left & Middle Column (2/3 width): Menu & Food Photo Management -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Add New Menu & Food Photo Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fas fa-plus-circle text-emerald-600"></i> Add Menu Item & Food Photo
+                </h2>
+                <form onsubmit="addMenuItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Food Item Name</label>
+                        <input type="text" id="food-name" required placeholder="e.g., Special Chicken Khichuri" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Price (BDT ৳)</label>
+                        <input type="number" id="food-price" required placeholder="e.g., 85" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Food Photo</label>
+                        <input type="file" id="food-photo" accept="image/*" class="w-full text-xs text-slate-500 file:py-2 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-700">
+                    </div>
+                    <div class="sm:col-span-4 flex justify-end mt-1">
+                        <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition">
+                            Publish to Menu
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Current Menu List -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-base font-bold text-slate-900">Published Menu & Food Gallery</h2>
+                    <span class="text-xs text-slate-500">Visible to all students</span>
+                </div>
+
+                <div id="menu-list" class="space-y-3">
+                    <!-- Item 1 -->
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-3.5">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=150&q=80" alt="Food" class="w-14 h-14 rounded-lg object-cover border border-slate-200">
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900">Student Lunch Package (Rice, Chicken, Dal)</h4>
+                                <p class="text-xs text-emerald-600 font-medium">Available Today • Authority Price Verified</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-bold text-slate-900">৳ 90</span>
+                            <button onclick="this.closest('.flex.items-center.justify-between').remove()" class="text-rose-500 hover:text-rose-700 text-sm" title="Delete Item">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-3.5">
+                            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80" alt="Food" class="w-14 h-14 rounded-lg object-cover border border-slate-200">
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900">Chicken Tehari (Half)</h4>
+                                <p class="text-xs text-amber-600 font-medium">15% Student Discount Applied</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-bold text-slate-900">৳ 110</span>
+                            <button onclick="this.closest('.flex.items-center.justify-between').remove()" class="text-rose-500 hover:text-rose-700 text-sm" title="Delete Item">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Receive Complain & Student Reviews (From Use Case Diagram) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fas fa-exclamation-triangle text-rose-600"></i> Received Student Complains & Authority Notices
+                </h2>
+                <div class="p-4 bg-rose-50 border border-rose-200 rounded-xl space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-rose-800 bg-rose-200/70 px-2.5 py-0.5 rounded">Ticket #CMP-2026-84</span>
+                        <span class="text-xs text-slate-500">Forwarded by Monitoring Team</span>
+                    </div>
+                    <p class="text-sm text-slate-800 font-medium">"Drinking water filter near the basin needs immediate cleaning."</p>
+                    <p class="text-xs text-slate-600"><strong>Authority Instruction:</strong> Resolve within 24 hours and upload verification photo before next inspection.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column (1/3 width): Publish Discount & Manage Map Location -->
+        <div class="space-y-6">
+            
+            <!-- Publish Today's Offer / Discount -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                    <i class="fas fa-tags text-amber-500"></i> Publish Offer / Discount
+                </h2>
+                <p class="text-xs text-slate-500 mb-4">Promote today's special student deals on the main portal.</p>
+
+                <form onsubmit="publishOffer(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Offer Title</label>
+                        <input type="text" id="offer-title" required placeholder="e.g., 15% OFF on Lunch Platter" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Valid Until</label>
+                        <input type="text" id="offer-valid" required placeholder="e.g., Today 10:00 PM" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-lg transition">
+                        Publish Live Offer
+                    </button>
+                </form>
+
+                <div id="active-offers-list" class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+                    <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-xs flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-slate-800">15% Student Discount on Lunch</p>
+                            <span class="text-slate-500">Active Today</span>
+                        </div>
+                        <span class="text-emerald-700 font-bold">LIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Map Location (For New Students) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt text-sky-600"></i> Manage Map Location
+                </h2>
+                <p class="text-xs text-slate-500 mb-4">Help new students find your restaurant easily on Google Maps.</p>
+
+                <form onsubmit="updateLocation(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Campus Gate / Landmark</label>
+                        <input type="text" value="Gate 2, Opposite Main Academic Building" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Google Maps Coordinates / Link</label>
+                        <input type="text" value="23.876895, 90.317569" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-2.5 rounded-lg transition">
+                        Update Map Pin
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function addMenuItem(e) {
+            e.preventDefault();
+            const name = document.getElementById('food-name').value;
+            const price = document.getElementById('food-price').value;
+            const menuList = document.getElementById('menu-list');
+
+            const newItem = document.createElement('div');
+            newItem.className = 'flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-200';
+            newItem.innerHTML = `
+                <div class="flex items-center gap-3.5">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=150&q=80" alt="Food" class="w-14 h-14 rounded-lg object-cover border border-slate-200">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">${name}</h4>
+                        <p class="text-xs text-emerald-600 font-medium">Newly Added • Live on Student Portal</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="font-bold text-slate-900">৳ ${price}</span>
+                    <button onclick="this.closest('.flex.items-center.justify-between').remove()" class="text-rose-500 hover:text-rose-700 text-sm">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            menuList.prepend(newItem);
+            e.target.reset();
+        }
+
+        function publishOffer(e) {
+            e.preventDefault();
+            const title = document.getElementById('offer-title').value;
+            const valid = document.getElementById('offer-valid').value;
+            const list = document.getElementById('active-offers-list');
+
+            list.innerHTML += `
+                <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-xs flex justify-between items-center">
+                    <div>
+                        <p class="font-bold text-slate-800">${title}</p>
+                        <span class="text-slate-500">Valid: ${valid}</span>
+                    </div>
+                    <span class="text-emerald-700 font-bold">LIVE</span>
+                </div>
+            `;
+            e.target.reset();
+            alert('Offer published! Students can now see this discount on the main portal.');
+        }
+
+        function updateLocation(e) {
+            e.preventDefault();
+            alert('Google Map location pin updated and verified!');
+        }
+    </script>
+</body>
+</html>
