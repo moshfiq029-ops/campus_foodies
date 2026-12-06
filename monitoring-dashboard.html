@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Team Portal | Campus Food Safety & Inspection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <!-- Top Institutional Navbar -->
+    <nav class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 p-2 rounded-lg text-slate-900">
+                    <i class="fas fa-clipboard-check text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-wide">CampusSafe<span class="text-emerald-400">Food</span></span>
+                    <span class="hidden sm:inline-block text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded ml-2 border border-amber-500/30">Field Monitoring Team</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <span class="hidden md:inline-block text-xs text-slate-300">Officer ID: <strong class="text-white">UNI-MON-04</strong></span>
+                <a href="auth.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header & Quick Stats -->
+    <div class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">Food Safety Inspection & Grievance Verification</h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Verify student-submitted evidence, conduct physical inspections, and update restaurant safety grades.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-rose-50 px-4 py-2 rounded-xl border border-rose-200">
+                    <span class="block text-[11px] font-bold uppercase text-rose-500">Pending Complains</span>
+                    <span id="pending-count" class="text-lg font-extrabold text-rose-700">2</span>
+                </div>
+                <div class="bg-amber-50 px-4 py-2 rounded-xl border border-amber-200">
+                    <span class="block text-[11px] font-bold uppercase text-amber-600">Due Inspections</span>
+                    <span class="text-lg font-extrabold text-amber-800">3</span>
+                </div>
+                <div class="bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200">
+                    <span class="block text-[11px] font-bold uppercase text-emerald-600">Verified Safe</span>
+                    <span class="text-lg font-extrabold text-emerald-700">14</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left & Middle (2/3): View Complain & Verify Evidence -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div class="flex justify-between items-center mb-5">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fas fa-search-plus text-rose-600"></i> Student Complains & Evidence Queue
+                    </h2>
+                    <span class="text-xs text-slate-500">Requires Physical Verification</span>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Complain Ticket 1 -->
+                    <div id="ticket-1" class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div>
+                                <span class="text-xs font-bold bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded">#CMP-2026-89</span>
+                                <span class="font-bold text-sm text-slate-900 ml-2">Mayer Doa Hotel & Mess (North Gate)</span>
+                            </div>
+                            <span class="text-xs text-slate-500">Reported by Student ID: 211-35-892</span>
+                        </div>
+
+                        <p class="text-sm text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
+                            <strong>Issue (Unhygienic Kitchen):</strong> "Food preparation area is uncovered beside open drain, and stale oil is being reused."
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <button onclick="viewEvidence('Mayer Doa Hotel - Kitchen Evidence', 'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=700&q=80')" 
+                                class="text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-2 rounded-lg transition w-fit">
+                                <i class="fas fa-image mr-1.5"></i> Inspect Attached Photo Evidence
+                            </button>
+
+                            <div class="flex gap-2">
+                                <button onclick="verifyTicket('ticket-1', 'valid')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                                    <i class="fas fa-check mr-1"></i> Verify Valid & Issue Warning
+                                </button>
+                                <button onclick="verifyTicket('ticket-1', 'dismiss')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition">
+                                    Dismiss False Claim
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complain Ticket 2 -->
+                    <div id="ticket-2" class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div>
+                                <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded">#CMP-2026-88</span>
+                                <span class="font-bold text-sm text-slate-900 ml-2">Campus Dine Restaurant (Gate 2)</span>
+                            </div>
+                            <span class="text-xs text-slate-500">Reported by Student ID: 221-35-410</span>
+                        </div>
+
+                        <p class="text-sm text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
+                            <strong>Issue (Overcharging):</strong> "Charged ৳10 extra over the authority-approved student lunch package price."
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <button onclick="viewEvidence('Campus Dine - Receipt Evidence', 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80')" 
+                                class="text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-2 rounded-lg transition w-fit">
+                                <i class="fas fa-receipt mr-1.5"></i> Inspect Receipt Photo
+                            </button>
+
+                            <div class="flex gap-2">
+                                <button onclick="verifyTicket('ticket-2', 'valid')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                                    <i class="fas fa-check mr-1"></i> Verify Valid & Fine
+                                </button>
+                                <button onclick="verifyTicket('ticket-2', 'dismiss')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition">
+                                    Dismiss
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Safety Record Table (Maintain Food Safety Record) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 overflow-x-auto">
+                <h2 class="text-base font-bold text-slate-900 mb-4">Maintained Food Safety & Inspection Records</h2>
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                            <th class="py-2.5 px-3">Restaurant</th>
+                            <th class="py-2.5 px-3">Hygiene Score</th>
+                            <th class="py-2.5 px-3">Safety Status</th>
+                            <th class="py-2.5 px-3">Last Inspected</th>
+                        </tr>
+                    </thead>
+                    <tbody id="safety-records-body" class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="py-3 px-3 font-semibold">Campus Dine Restaurant</td>
+                            <td class="py-3 px-3 font-bold text-emerald-600">92 / 100</td>
+                            <td class="py-3 px-3"><span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Grade A: Safe</span></td>
+                            <td class="py-3 px-3 text-slate-500">05 Dec 2026</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-semibold">Mayer Doa Hotel & Mess</td>
+                            <td class="py-3 px-3 font-bold text-amber-600">68 / 100</td>
+                            <td class="py-3 px-3"><span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Under Observation</span></td>
+                            <td class="py-3 px-3 text-slate-500">04 Dec 2026</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-semibold">Green Leaf Cafe</td>
+                            <td class="py-3 px-3 font-bold text-emerald-600">95 / 100</td>
+                            <td class="py-3 px-3"><span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Grade A: Safe</span></td>
+                            <td class="py-3 px-3 text-slate-500">03 Dec 2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right Column (1/3): Conduct Inspection Form -->
+        <div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sticky top-24">
+                <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                    <i class="fas fa-clipboard-list text-amber-600"></i> Conduct Field Inspection
+                </h2>
+                <p class="text-xs text-slate-500 mb-4">Submit physical inspection scores to update public safety status.</p>
+
+                <form onsubmit="submitInspection(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Select Restaurant</label>
+                        <select id="insp-res" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                            <option>Mayer Doa Hotel & Mess</option>
+                            <option>Campus Dine Restaurant</option>
+                            <option>Green Leaf Cafe</option>
+                            <option>Bismillah Biryani House</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Kitchen Cleanliness (50)</label>
+                            <input type="number" id="score-kitchen" max="50" min="0" required placeholder="e.g., 42" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Food Storage & Water (50)</label>
+                            <input type="number" id="score-storage" max="50" min="0" required placeholder="e.g., 45" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Authority Decision / Status</label>
+                        <select id="insp-status" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                            <option value="Grade A: Safe">Approve Grade A: Verified Safe</option>
+                            <option value="Under Observation">Put Under Observation (Warning)</option>
+                            <option value="Suspended">Recommend Temporary Suspension</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Inspector Remarks</label>
+                        <textarea rows="2" required placeholder="Notes on hygiene, supplier quality, staff gloves..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-lg text-xs transition shadow-sm">
+                        Save Inspection & Update Portal
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Evidence Photo Modal -->
+    <div id="evidence-modal" class="fixed inset-0 bg-slate-900/75 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-3">
+                <h3 id="evidence-title" class="font-bold text-sm text-slate-800">Submitted Evidence</h3>
+                <button onclick="document.getElementById('evidence-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+            </div>
+            <img id="evidence-img" src="" alt="Evidence" class="w-full h-64 object-cover rounded-xl border border-slate-200">
+        </div>
+    </div>
+
+    <script>
+        function viewEvidence(title, imgUrl) {
+            document.getElementById('evidence-title').textContent = title;
+            document.getElementById('evidence-img').src = imgUrl;
+            const modal = document.getElementById('evidence-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function verifyTicket(ticketId, action) {
+            const ticket = document.getElementById(ticketId);
+            if (action === 'valid') {
+                ticket.innerHTML = `<div class="text-xs font-bold text-rose-700 flex items-center gap-2"><i class="fas fa-check-circle"></i> Verified as VALID. Official warning forwarded to Restaurant Owner & System Admin.</div>`;
+            } else {
+                ticket.innerHTML = `<div class="text-xs font-semibold text-slate-500">Ticket dismissed after evidence review.</div>`;
+            }
+            const countEl = document.getElementById('pending-count');
+            countEl.textContent = Math.max(0, parseInt(countEl.textContent) - 1);
+        }
+
+        function submitInspection(e) {
+            e.preventDefault();
+            const res = document.getElementById('insp-res').value;
+            const total = parseInt(document.getElementById('score-kitchen').value) + parseInt(document.getElementById('score-storage').value);
+            const status = document.getElementById('insp-status').value;
+
+            const badgeClass = status.includes('Safe') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+            const tbody = document.getElementById('safety-records-body');
+            tbody.innerHTML = `
+                <tr class="bg-emerald-50/40">
+                    <td class="py-3 px-3 font-semibold">${res}</td>
+                    <td class="py-3 px-3 font-bold text-slate-800">${total} / 100</td>
+                    <td class="py-3 px-3"><span class="${badgeClass} text-xs font-bold px-2.5 py-0.5 rounded-full">${status}</span></td>
+                    <td class="py-3 px-3 text-slate-500">Just Now</td>
+                </tr>
+            ` + tbody.innerHTML;
+
+            e.target.reset();
+            alert(`Inspection saved! ${res} now has a score of ${total}/100 (${status}).`);
+        }
+    </script>
+</body>
+</html>
