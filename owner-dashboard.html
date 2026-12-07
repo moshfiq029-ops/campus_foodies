@@ -27,7 +27,7 @@
                     <i class="fas fa-utensils text-emerald-400"></i>
                     <span>Campus Dine Restaurant (Gate 2)</span>
                 </div>
-                <a href="auth.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition">
+                <a href="index.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition">
                     <i class="fas fa-sign-out-alt mr-1"></i> Logout
                 </a>
             </div>
@@ -55,8 +55,8 @@
                         <span class="text-lg font-extrabold text-emerald-600">Grade A (92%)</span>
                     </div>
                     <div class="bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
-                        <span class="block text-[11px] uppercase font-bold text-slate-400">Active Offers</span>
-                        <span id="kpi-offers" class="text-lg font-extrabold text-slate-800">1 Active</span>
+                        <span class="block text-[11px] uppercase font-bold text-slate-400">Verified Suppliers</span>
+                        <span id="kpi-suppliers" class="text-lg font-extrabold text-sky-700">3 Registered</span>
                     </div>
                     <div class="bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
                         <span class="block text-[11px] uppercase font-bold text-slate-400">Open Complains</span>
@@ -70,7 +70,7 @@
     <!-- Main Dashboard Grid -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
         
-        <!-- Left & Middle Column (2/3 width): Menu & Food Photo Management -->
+        <!-- Left & Middle Column (2/3 width) -->
         <div class="lg:col-span-2 space-y-6">
             
             <!-- Add New Menu & Food Photo Card -->
@@ -143,7 +143,87 @@
                 </div>
             </div>
 
-            <!-- Receive Complain & Student Reviews (From Use Case Diagram) -->
+            <!-- NEW SECTION: Food Supplier & Raw Material Vendor Tracking -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fas fa-truck-loading text-sky-600"></i> Food Supplier & Raw Material Tracking
+                        </h2>
+                        <p class="text-xs text-slate-500">Mandatory disclosure of ingredient vendors for University Authority food safety audit.</p>
+                    </div>
+                    <span class="text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-full w-fit">
+                        Authority Monitored
+                    </span>
+                </div>
+
+                <!-- Add Supplier Form -->
+                <form onsubmit="addSupplier(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Supply Category</label>
+                        <select id="sup-category" class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                            <option value="Poultry & Meat">Poultry & Meat</option>
+                            <option value="Cooking Oil & Spices">Cooking Oil & Spices</option>
+                            <option value="Rice & Grains">Rice & Grains</option>
+                            <option value="Drinking Water Jar">Drinking Water Jar</option>
+                            <option value="Fresh Vegetables">Fresh Vegetables</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Supplier / Vendor Name</label>
+                        <input type="text" id="sup-name" required placeholder="e.g., Bengal Agro Farm" class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Vendor Contact / License</label>
+                        <input type="text" id="sup-contact" required placeholder="017XXXXXXXX / BSTI ID" class="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold py-2 rounded-lg transition">
+                            <i class="fas fa-plus mr-1"></i> Register Vendor
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Registered Suppliers Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                                <th class="py-2 px-3">Category</th>
+                                <th class="py-2 px-3">Supplier / Vendor Name</th>
+                                <th class="py-2 px-3">Contact / License</th>
+                                <th class="py-2 px-3">Audit Status</th>
+                                <th class="py-2 px-3">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="supplier-table-body" class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold text-slate-700">Poultry & Meat</td>
+                                <td class="py-2.5 px-3 font-bold text-slate-900">Savar Fresh Poultry Traders</td>
+                                <td class="py-2.5 px-3 text-slate-500">01712-445566 (Vet Cert)</td>
+                                <td class="py-2.5 px-3"><span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Verified</span></td>
+                                <td class="py-2.5 px-3"><button onclick="removeSupplier(this)" class="text-rose-500 hover:text-rose-700"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold text-slate-700">Cooking Oil & Spices</td>
+                                <td class="py-2.5 px-3 font-bold text-slate-900">Teer / Rupchanda Authorized Dealer</td>
+                                <td class="py-2.5 px-3 text-slate-500">BSTI-99210</td>
+                                <td class="py-2.5 px-3"><span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Verified</span></td>
+                                <td class="py-2.5 px-3"><button onclick="removeSupplier(this)" class="text-rose-500 hover:text-rose-700"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold text-slate-700">Drinking Water Jar</td>
+                                <td class="py-2.5 px-3 font-bold text-slate-900">PureDrop Mineral Water</td>
+                                <td class="py-2.5 px-3 text-slate-500">01819-778899</td>
+                                <td class="py-2.5 px-3"><span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Pending Check</span></td>
+                                <td class="py-2.5 px-3"><button onclick="removeSupplier(this)" class="text-rose-500 hover:text-rose-700"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Receive Complain & Student Reviews -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
                 <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
                     <i class="fas fa-exclamation-triangle text-rose-600"></i> Received Student Complains & Authority Notices
@@ -246,6 +326,37 @@
             `;
             menuList.prepend(newItem);
             e.target.reset();
+        }
+
+        function addSupplier(e) {
+            e.preventDefault();
+            const category = document.getElementById('sup-category').value;
+            const name = document.getElementById('sup-name').value;
+            const contact = document.getElementById('sup-contact').value;
+            const tbody = document.getElementById('supplier-table-body');
+
+            const row = document.createElement('tr');
+            row.className = 'bg-sky-50/40';
+            row.innerHTML = `
+                <td class="py-2.5 px-3 font-semibold text-slate-700">${category}</td>
+                <td class="py-2.5 px-3 font-bold text-slate-900">${name}</td>
+                <td class="py-2.5 px-3 text-slate-500">${contact}</td>
+                <td class="py-2.5 px-3"><span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Pending Check</span></td>
+                <td class="py-2.5 px-3"><button onclick="removeSupplier(this)" class="text-rose-500 hover:text-rose-700"><i class="fas fa-trash"></i></button></td>
+            `;
+            tbody.prepend(row);
+            updateSupplierCount();
+            e.target.reset();
+        }
+
+        function removeSupplier(btn) {
+            btn.closest('tr').remove();
+            updateSupplierCount();
+        }
+
+        function updateSupplierCount() {
+            const count = document.getElementById('supplier-table-body').children.length;
+            document.getElementById('kpi-suppliers').textContent = `${count} Registered`;
         }
 
         function publishOffer(e) {
