@@ -22,15 +22,19 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2.5 sm:gap-4">
+                <button onclick="openTrackModal()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fas fa-tasks"></i> <span class="hidden sm:inline">My Complains</span>
+                    <span id="complain-badge" class="bg-amber-500 text-slate-900 text-[11px] font-bold px-1.5 py-0.2 rounded-full">2</span>
+                </button>
                 <button onclick="openComplainModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
                     <i class="fas fa-exclamation-circle"></i> Report / Complain
                 </button>
-                <div class="hidden md:flex items-center gap-2 text-sm text-slate-300 border-l border-slate-700 pl-4">
+                <div class="hidden lg:flex items-center gap-2 text-sm text-slate-300 border-l border-slate-700 pl-4">
                     <i class="fas fa-user-graduate text-emerald-400"></i>
-                    <span>Student ID: 211-35-XXXX</span>
+                    <span>ID: 211-35-XXXX</span>
                 </div>
-                <a href="auth.html" class="text-slate-400 hover:text-white text-sm" title="Logout">
+                <a href="index.html" class="text-slate-400 hover:text-white text-sm pl-1" title="Logout">
                     <i class="fas fa-sign-out-alt"></i>
                 </a>
             </div>
@@ -119,15 +123,18 @@
                     </div>
                 </div>
 
-                <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
+                <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-4 gap-1.5 text-center">
                     <button onclick="openMenuModal('Campus Dine Restaurant')" class="text-xs font-semibold text-slate-700 hover:text-slate-900 py-1.5 bg-white border border-slate-300 rounded-lg transition">
-                        <i class="fas fa-utensils mr-1"></i> Menu
+                        <i class="fas fa-utensils"></i> Menu
                     </button>
                     <button onclick="openMapModal('Campus Dine Restaurant - Gate 2')" class="text-xs font-semibold text-sky-700 hover:text-sky-900 py-1.5 bg-sky-50 border border-sky-200 rounded-lg transition">
-                        <i class="fas fa-map-marked-alt mr-1"></i> Map
+                        <i class="fas fa-map-marker-alt"></i> Map
+                    </button>
+                    <button onclick="openReviewModal('Campus Dine Restaurant')" class="text-xs font-semibold text-amber-700 hover:text-amber-900 py-1.5 bg-amber-50 border border-amber-200 rounded-lg transition">
+                        <i class="fas fa-star"></i> Review
                     </button>
                     <button onclick="openComplainModal('Campus Dine Restaurant')" class="text-xs font-semibold text-rose-700 hover:text-rose-900 py-1.5 bg-rose-50 border border-rose-200 rounded-lg transition">
-                        <i class="fas fa-flag mr-1"></i> Report
+                        <i class="fas fa-flag"></i> Report
                     </button>
                 </div>
             </div>
@@ -165,15 +172,18 @@
                     </div>
                 </div>
 
-                <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
+                <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-4 gap-1.5 text-center">
                     <button onclick="openMenuModal('Mayer Doa Hotel & Mess')" class="text-xs font-semibold text-slate-700 hover:text-slate-900 py-1.5 bg-white border border-slate-300 rounded-lg transition">
-                        <i class="fas fa-utensils mr-1"></i> Menu
+                        <i class="fas fa-utensils"></i> Menu
                     </button>
                     <button onclick="openMapModal('Mayer Doa Hotel - North Gate')" class="text-xs font-semibold text-sky-700 hover:text-sky-900 py-1.5 bg-sky-50 border border-sky-200 rounded-lg transition">
-                        <i class="fas fa-map-marked-alt mr-1"></i> Map
+                        <i class="fas fa-map-marker-alt"></i> Map
+                    </button>
+                    <button onclick="openReviewModal('Mayer Doa Hotel & Mess')" class="text-xs font-semibold text-amber-700 hover:text-amber-900 py-1.5 bg-amber-50 border border-amber-200 rounded-lg transition">
+                        <i class="fas fa-star"></i> Review
                     </button>
                     <button onclick="openComplainModal('Mayer Doa Hotel & Mess')" class="text-xs font-semibold text-rose-700 hover:text-rose-900 py-1.5 bg-rose-50 border border-rose-200 rounded-lg transition">
-                        <i class="fas fa-flag mr-1"></i> Report
+                        <i class="fas fa-flag"></i> Report
                     </button>
                 </div>
             </div>
@@ -214,15 +224,18 @@
                     </div>
                 </div>
 
-                <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
+                <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-4 gap-1.5 text-center">
                     <button onclick="openMenuModal('Green Leaf Cafe')" class="text-xs font-semibold text-slate-700 hover:text-slate-900 py-1.5 bg-white border border-slate-300 rounded-lg transition">
-                        <i class="fas fa-utensils mr-1"></i> Menu
+                        <i class="fas fa-utensils"></i> Menu
                     </button>
                     <button onclick="openMapModal('Green Leaf Cafe - Main Gate')" class="text-xs font-semibold text-sky-700 hover:text-sky-900 py-1.5 bg-sky-50 border border-sky-200 rounded-lg transition">
-                        <i class="fas fa-map-marked-alt mr-1"></i> Map
+                        <i class="fas fa-map-marker-alt"></i> Map
+                    </button>
+                    <button onclick="openReviewModal('Green Leaf Cafe')" class="text-xs font-semibold text-amber-700 hover:text-amber-900 py-1.5 bg-amber-50 border border-amber-200 rounded-lg transition">
+                        <i class="fas fa-star"></i> Review
                     </button>
                     <button onclick="openComplainModal('Green Leaf Cafe')" class="text-xs font-semibold text-rose-700 hover:text-rose-900 py-1.5 bg-rose-50 border border-rose-200 rounded-lg transition">
-                        <i class="fas fa-flag mr-1"></i> Report
+                        <i class="fas fa-flag"></i> Report
                     </button>
                 </div>
             </div>
@@ -244,16 +257,16 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Issue Category</label>
-                    <select class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
-                        <option>Stale / Spoiled Food (বাসি বা পচা খাবার)</option>
-                        <option>Unhygienic Kitchen / Environment (অস্বাস্থ্যকর পরিবেশ)</option>
-                        <option>Overcharging / Fake Discount (অতিরিক্ত দাম রাখা)</option>
-                        <option>Foreign Object in Food (খাবারে অনাকাঙ্ক্ষিত বস্তু)</option>
+                    <select id="complain-category" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                        <option value="Stale / Spoiled Food">Stale / Spoiled Food (বাসি বা পচা খাবার)</option>
+                        <option value="Unhygienic Kitchen">Unhygienic Kitchen / Environment (অস্বাস্থ্যকর পরিবেশ)</option>
+                        <option value="Overcharging">Overcharging / Fake Discount (অতিরিক্ত দাম রাখা)</option>
+                        <option value="Foreign Object in Food">Foreign Object in Food (খাবারে অনাকাঙ্ক্ষিত বস্তু)</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Complain Details</label>
-                    <textarea rows="3" required placeholder="Describe what happened..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                    <textarea id="complain-details" rows="3" required placeholder="Describe what happened..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Photo/Video Evidence (For Monitoring Team)</label>
@@ -266,7 +279,92 @@
         </div>
     </div>
 
-    <!-- MODAL 2: Google Map Location Preview -->
+    <!-- MODAL 2: My Complains Status Tracker -->
+    <div id="track-modal" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+                <div>
+                    <h3 class="font-bold text-base text-slate-900"><i class="fas fa-tasks text-amber-500 mr-1.5"></i> My Submitted Complains & Status</h3>
+                    <p class="text-xs text-slate-500">Live tracking from University Monitoring Team</p>
+                </div>
+                <button onclick="closeModal('track-modal')" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div id="my-complains-list" class="space-y-3 text-xs">
+                <!-- Sample Tracked Complain 1 -->
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-900">#CMP-2026-89 • Mayer Doa Hotel</span>
+                        <span class="bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-full">Under Inspection</span>
+                    </div>
+                    <p class="text-slate-600"><strong>Issue:</strong> Unhygienic Kitchen / Open Drain</p>
+                    <p class="text-[11px] text-sky-700 bg-sky-50 p-2 rounded border border-sky-100">
+                        <i class="fas fa-info-circle mr-1"></i> <strong>Authority Update:</strong> Field officer assigned for physical verification today.
+                    </p>
+                </div>
+
+                <!-- Sample Tracked Complain 2 -->
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-900">#CMP-2026-74 • Campus Dine</span>
+                        <span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">Resolved</span>
+                    </div>
+                    <p class="text-slate-600"><strong>Issue:</strong> Water filter cleaning needed</p>
+                    <p class="text-[11px] text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-100">
+                        <i class="fas fa-check-circle mr-1"></i> <strong>Authority Update:</strong> Filter replaced & verified by Monitoring Team.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Submit & View Public Reviews -->
+    <div id="review-modal" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+                <h3 id="review-title" class="font-bold text-base text-slate-900">Student Reviews & Ratings</h3>
+                <button onclick="closeModal('review-modal')" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Add Review Form -->
+            <form onsubmit="submitReview(event)" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5 mb-4">
+                <div class="flex justify-between items-center">
+                    <label class="text-xs font-bold text-slate-700">Rate Your Dining Experience</label>
+                    <select id="review-rating" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-semibold">
+                        <option value="⭐⭐⭐⭐⭐ (5/5)">⭐⭐⭐⭐⭐ (5/5 - Excellent)</option>
+                        <option value="⭐⭐⭐⭐ (4/5)">⭐⭐⭐⭐ (4/5 - Good & Hygienic)</option>
+                        <option value="⭐⭐⭐ (3/5)">⭐⭐⭐ (3/5 - Average)</option>
+                        <option value="⭐⭐ (2/5)">⭐⭐ (2/5 - Below Standard)</option>
+                        <option value="⭐ (1/5)">⭐ (1/5 - Poor)</option>
+                    </select>
+                </div>
+                <textarea id="review-comment" rows="2" required placeholder="Share your honest feedback on food quality, hygiene, and price..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs"></textarea>
+                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-2 rounded-lg transition">
+                    Post Public Review
+                </button>
+            </form>
+
+            <!-- Public Reviews List -->
+            <div id="public-reviews-list" class="space-y-2.5 text-xs">
+                <div class="p-3 bg-white rounded-xl border border-slate-200">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-slate-800">Tanvir Ahmed (CSE, 212-15-XXX)</span>
+                        <span class="text-amber-500 font-bold">⭐⭐⭐⭐⭐ (5/5)</span>
+                    </div>
+                    <p class="text-slate-600">Very clean environment and affordable student lunch package. Staff wear gloves properly.</p>
+                </div>
+                <div class="p-3 bg-white rounded-xl border border-slate-200">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-slate-800">Nusrat Jahan (SWE, 221-35-XXX)</span>
+                        <span class="text-amber-500 font-bold">⭐⭐⭐⭐ (4/5)</span>
+                    </div>
+                    <p class="text-slate-600">Food quality is fresh, especially the khichuri platter. Rush hour gets a bit crowded.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Google Map Location Preview -->
     <div id="map-modal" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
             <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
@@ -282,7 +380,7 @@
         </div>
     </div>
 
-    <!-- MODAL 3: Menu & Food Photos -->
+    <!-- MODAL 5: Menu & Food Photos -->
     <div id="menu-modal" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
@@ -315,7 +413,7 @@
         </div>
     </div>
 
-    <!-- Floating AI Chatbot Widget (From Use Case: Use Chatbot) -->
+    <!-- Floating AI Chatbot Widget -->
     <div class="fixed bottom-5 right-5 z-40">
         <button onclick="toggleChatbot()" class="bg-slate-900 hover:bg-slate-800 text-white p-3.5 rounded-full shadow-xl flex items-center gap-2 border border-slate-700">
             <i class="fas fa-robot text-emerald-400 text-lg"></i>
@@ -356,31 +454,85 @@
 
         function openComplainModal(resName = '') {
             document.getElementById('complain-res-name').value = resName;
-            document.getElementById('complain-modal').classList.remove('hidden');
-            document.getElementById('complain-modal').classList.add('flex');
+            openModal('complain-modal');
+        }
+
+        function openTrackModal() {
+            openModal('track-modal');
+        }
+
+        function openReviewModal(resName) {
+            document.getElementById('review-title').textContent = resName + ' — Reviews & Ratings';
+            openModal('review-modal');
         }
 
         function openMapModal(title) {
             document.getElementById('map-title').textContent = title;
-            document.getElementById('map-modal').classList.remove('hidden');
-            document.getElementById('map-modal').classList.add('flex');
+            openModal('map-modal');
         }
 
         function openMenuModal(title) {
             document.getElementById('menu-title').textContent = title + ' - Menu';
-            document.getElementById('menu-modal').classList.remove('hidden');
-            document.getElementById('menu-modal').classList.add('flex');
+            openModal('menu-modal');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
         }
 
         function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-            document.getElementById(id).classList.remove('flex');
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
         }
 
         function submitComplain(e) {
             e.preventDefault();
+            const res = document.getElementById('complain-res-name').value;
+            const cat = document.getElementById('complain-category').value;
+            const ticketId = '#CMP-2026-' + Math.floor(90 + Math.random() * 90);
+
+            const list = document.getElementById('my-complains-list');
+            list.innerHTML = `
+                <div class="p-3.5 bg-rose-50/40 rounded-xl border border-rose-200 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-900">${ticketId} • ${res}</span>
+                        <span class="bg-rose-100 text-rose-800 font-bold px-2.5 py-0.5 rounded-full">Pending Verification</span>
+                    </div>
+                    <p class="text-slate-600"><strong>Issue:</strong> ${cat}</p>
+                    <p class="text-[11px] text-slate-600 bg-white p-2 rounded border border-slate-200">
+                        <i class="fas fa-clock mr-1"></i> Submitted just now. Waiting for Monitoring Team review.
+                    </p>
+                </div>
+            ` + list.innerHTML;
+
+            const badge = document.getElementById('complain-badge');
+            badge.textContent = parseInt(badge.textContent) + 1;
+
+            e.target.reset();
             closeModal('complain-modal');
-            alert('Your complain & evidence have been sent directly to the University Monitoring Team! Ticket ID: #CMP-2026-89');
+            alert(`Complain submitted directly to University Authority! Ticket ID: ${ticketId}. You can track its progress under "My Complains".`);
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const rating = document.getElementById('review-rating').value;
+            const comment = document.getElementById('review-comment').value;
+            const list = document.getElementById('public-reviews-list');
+
+            list.innerHTML = `
+                <div class="p-3 bg-emerald-50/40 rounded-xl border border-emerald-200">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-slate-900">You (Student ID: 211-35-XXXX)</span>
+                        <span class="text-amber-500 font-bold">${rating}</span>
+                    </div>
+                    <p class="text-slate-700">${comment}</p>
+                </div>
+            ` + list.innerHTML;
+
+            e.target.reset();
         }
 
         function toggleChatbot() {
