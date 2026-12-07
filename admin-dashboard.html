@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Admin Portal | University Food Safety Authority</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-100 font-sans text-slate-800">
+
+    <!-- Top Institutional Navbar -->
+    <nav class="bg-slate-950 text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-rose-600 p-2 rounded-lg text-white">
+                    <i class="fas fa-user-shield text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-wide">CampusSafe<span class="text-emerald-400">Food</span></span>
+                    <span class="hidden sm:inline-block text-xs bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded ml-2 border border-rose-500/30">University System Admin</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <span class="hidden md:inline-block text-xs text-slate-400">Super Admin: <strong class="text-white">Proctor / Food Committee</strong></span>
+                <a href="auth.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- System Overview KPI Banner -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold uppercase text-slate-400">Total Registered Users</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">1,420</p>
+                <span class="text-xs text-emerald-600 font-medium">1,385 Students • 28 Owners • 7 Staff</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold uppercase text-slate-400">Pending Restaurant Approvals</span>
+                <p id="pending-res-count" class="text-2xl font-extrabold text-amber-600 mt-1">2</p>
+                <span class="text-xs text-slate-500">Awaiting license verification</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold uppercase text-slate-400">Verified Safe Restaurants</span>
+                <p class="text-2xl font-extrabold text-emerald-600 mt-1">22</p>
+                <span class="text-xs text-slate-500">4 Under Observation</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold uppercase text-slate-400">System Security Status</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">Active</p>
+                <span class="text-xs text-sky-600 font-medium">Auth Code: UNI-AUTH-2026</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Admin Controls -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left & Middle (2/3): Approve / Reject Restaurants & Manage Users/Roles -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Approve / Reject New Restaurant Registrations -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fas fa-store-alt text-amber-500"></i> Approve / Reject Restaurant Registrations
+                </h2>
+
+                <div class="space-y-3">
+                    <!-- Pending Restaurant 1 -->
+                    <div id="res-req-1" class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-bold text-sm text-slate-900">Bismillah Biryani & Kabab</h4>
+                                <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">PENDING</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">Owner: Md. Karim Uddin • Location: Gate 3 Bazar</p>
+                            <p class="text-xs text-slate-500">Trade License: <strong>#DNCC-449102</strong> • Phone: 01711-XXXXXX</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="handleRestaurantApproval('res-req-1', 'Bismillah Biryani & Kabab', 'approve')" 
+                                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                                <i class="fas fa-check mr-1"></i> Approve
+                            </button>
+                            <button onclick="handleRestaurantApproval('res-req-1', 'Bismillah Biryani & Kabab', 'reject')" 
+                                class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                                <i class="fas fa-times mr-1"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pending Restaurant 2 -->
+                    <div id="res-req-2" class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-bold text-sm text-slate-900">Starlight Fast Food Corner</h4>
+                                <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">PENDING</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">Owner: Tanvir Hasan • Location: South Hall Road</p>
+                            <p class="text-xs text-slate-500">Trade License: <strong>#DNCC-772310</strong> • Phone: 01819-XXXXXX</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="handleRestaurantApproval('res-req-2', 'Starlight Fast Food Corner', 'approve')" 
+                                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                                <i class="fas fa-check mr-1"></i> Approve
+                            </button>
+                            <button onclick="handleRestaurantApproval('res-req-2', 'Starlight Fast Food Corner', 'reject')" 
+                                class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+                                <i class="fas fa-times mr-1"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage User & Role Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 overflow-x-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-base font-bold text-slate-900">Manage Users & Access Roles</h2>
+                    <span class="text-xs text-slate-500">Role-Based Access Control (RBAC)</span>
+                </div>
+
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                            <th class="py-2.5 px-3">User Name</th>
+                            <th class="py-2.5 px-3">ID / Email</th>
+                            <th class="py-2.5 px-3">Assigned Role</th>
+                            <th class="py-2.5 px-3">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body" class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="py-3 px-3 font-semibold">Dr. Mahbubur Rahman</td>
+                            <td class="py-3 px-3 text-slate-500">mahbub.proctor@uni.edu.bd</td>
+                            <td class="py-3 px-3"><span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded">Monitoring Team</span></td>
+                            <td class="py-3 px-3"><button onclick="this.closest('tr').remove()" class="text-rose-600 hover:underline text-xs font-semibold">Revoke</button></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-semibold">Moshfiq Ahmed Rafi</td>
+                            <td class="py-3 px-3 text-slate-500">211-35-XXXX</td>
+                            <td class="py-3 px-3"><span class="bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-0.5 rounded">Student</span></td>
+                            <td class="py-3 px-3"><button onclick="this.closest('tr').remove()" class="text-rose-600 hover:underline text-xs font-semibold">Suspend</button></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-3 font-semibold">Abdul Halim (Campus Dine)</td>
+                            <td class="py-3 px-3 text-slate-500">campusdine@gmail.com</td>
+                            <td class="py-3 px-3"><span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded">Restaurant Owner</span></td>
+                            <td class="py-3 px-3"><button onclick="this.closest('tr').remove()" class="text-rose-600 hover:underline text-xs font-semibold">Suspend</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Right Column (1/3): Assign Authority Role & System Control -->
+        <div class="space-y-6">
+            
+            <!-- Create / Assign Monitoring Team Account -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                    <i class="fas fa-user-plus text-rose-600"></i> Assign Authority Role
+                </h2>
+                <p class="text-xs text-slate-500 mb-4">Appoint university staff to the Food Safety Monitoring Team.</p>
+
+                <form onsubmit="addAuthorityUser(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Staff / Faculty Name</label>
+                        <input type="text" id="staff-name" required placeholder="e.g., Prof. Rezaul Karim" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">University Email</label>
+                        <input type="email" id="staff-email" required placeholder="rezaul@university.edu.bd" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Role</label>
+                        <select id="staff-role" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                            <option value="Monitoring Team">Monitoring Team Officer</option>
+                            <option value="System Admin">System Co-Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-2.5 rounded-lg transition">
+                        Grant Role & Issue Credentials
+                    </button>
+                </form>
+            </div>
+
+            <!-- Manage System & Review Moderation -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
+                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fas fa-cogs text-slate-700"></i> System & Review Control
+                </h2>
+                <div class="flex items-center justify-between text-xs p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <span class="font-semibold">Student Public Reviews</span>
+                    <input type="checkbox" checked class="accent-emerald-600 w-4 h-4">
+                </div>
+                <div class="flex items-center justify-between text-xs p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <span class="font-semibold">New Restaurant Registration</span>
+                    <input type="checkbox" checked class="accent-emerald-600 w-4 h-4">
+                </div>
+                <div class="flex items-center justify-between text-xs p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <span class="font-semibold">AI Chatbot Assistant</span>
+                    <input type="checkbox" checked class="accent-emerald-600 w-4 h-4">
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function handleRestaurantApproval(cardId, resName, action) {
+            const card = document.getElementById(cardId);
+            if (action === 'approve') {
+                card.innerHTML = `<div class="text-xs font-bold text-emerald-700 flex items-center gap-2"><i class="fas fa-check-circle"></i> ${resName} has been APPROVED and is now live on the Student Portal.</div>`;
+            } else {
+                card.innerHTML = `<div class="text-xs font-bold text-rose-700 flex items-center gap-2"><i class="fas fa-ban"></i> ${resName} registration was REJECTED due to invalid documents.</div>`;
+            }
+            const countEl = document.getElementById('pending-res-count');
+            countEl.textContent = Math.max(0, parseInt(countEl.textContent) - 1);
+        }
+
+        function addAuthorityUser(e) {
+            e.preventDefault();
+            const name = document.getElementById('staff-name').value;
+            const email = document.getElementById('staff-email').value;
+            const role = document.getElementById('staff-role').value;
+
+            const tbody = document.getElementById('user-table-body');
+            tbody.innerHTML = `
+                <tr class="bg-amber-50/40">
+                    <td class="py-3 px-3 font-semibold">${name}</td>
+                    <td class="py-3 px-3 text-slate-500">${email}</td>
+                    <td class="py-3 px-3"><span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded">${role}</span></td>
+                    <td class="py-3 px-3"><button onclick="this.closest('tr').remove()" class="text-rose-600 hover:underline text-xs font-semibold">Revoke</button></td>
+                </tr>
+            ` + tbody.innerHTML;
+            e.target.reset();
+            alert(`${name} has been assigned to ${role}.`);
+        }
+    </script>
+</body>
+</html>
