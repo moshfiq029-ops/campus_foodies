@@ -284,64 +284,41 @@ app.post("/api/suppliers", async (req, res) => {
 // ==========================================
 
 // Submit Field Inspection & Update Safety Grade
-app.post("/api/inspections", async (req, res) => {
-  try {
-    const {
-      restaurant_id,
-      officer_id,
-      kitchen_score,
-      storage_score,
-      decision_status,
-      remarks,
-    } = req.body;
-    const total_score = Number(kitchen_score) + Number(storage_score);
+app.post('/api/inspections', async (req, res) => {
+    try {
+        const { restaurant_id, officer_id, kitchen_score, storage_score, decision_status, remarks } = req.body;
+        const total_score = Number(kitchen_score) + Number(storage_score);
 
-    await db.query(
-      `INSERT INTO inspections (restaurant_id, officer_id, kitchen_score, storage_score, total_score, decision_status, remarks) 
+        await db.query(
+            `INSERT INTO inspections (restaurant_id, officer_id, kitchen_score, storage_score, total_score, decision_status, remarks) 
              VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [
-        restaurant_id,
-        officer_id,
-        kitchen_score,
-        storage_score,
-        total_score,
-        decision_status,
-        remarks,
-      ],
-    );
+            [restaurant_id, officer_id, kitchen_score, storage_score, total_score, decision_status, remarks]
+        );
 
-    await db.query(
-      `UPDATE restaurants SET hygiene_score = ?, safety_status = ?, last_inspected = CURDATE() WHERE restaurant_id = ?`,
-      [total_score, decision_status, restaurant_id],
-    );
+        await db.query(
+            `UPDATE restaurants SET hygiene_score = ?, safety_status = ?, last_inspected = CURDATE() WHERE restaurant_id = ?`,
+            [total_score, decision_status, restaurant_id]
+        );
 
-    res.json({
-      success: true,
-      message: "Inspection recorded and public safety status updated!",
-    });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
+        res.json({ success: true, message: 'Inspection recorded and public safety status updated!' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
 });
 
 // Admin: Approve or Reject Restaurant
-app.patch("/api/admin/restaurants/:id", async (req, res) => {
-  try {
-    const { status } = req.body; // 'approved' or 'rejected'
-    await db.query(
-      "UPDATE restaurants SET approval_status = ? WHERE restaurant_id = ?",
-      [status, req.params.id],
-    );
-    res.json({
-      success: true,
-      message: `Restaurant status updated to ${status.toUpperCase()}`,
-    });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
+app.patch('/api/admin/restaurants/:id', async (req, res) => {
+    try {
+        const { status } = req.body; // 'approved' or 'rejected'
+        await db.query('UPDATE restaurants SET approval_status = ? WHERE restaurant_id = ?', [status, req.params.id]);
+        res.json({ success: true, message: `Restaurant status updated to ${status.toUpperCase()}` });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
 });
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`CampusSafeFood Server running on http://localhost:${PORT}`);
+    console.log(`CampusSafeFood Server running on http://localhost:${PORT}`);
 });
+
