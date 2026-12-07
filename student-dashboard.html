@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Campus Food Safety & Monitoring</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <!-- Top Institutional Navbar -->
+    <nav class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500 p-2 rounded-lg text-slate-900">
+                    <i class="fas fa-shield-alt text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-wide">CampusSafe<span class="text-emerald-400">Food</span></span>
+                    <span class="hidden sm:inline-block text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded ml-2 border border-slate-700">Student Portal</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="openComplainModal()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fas fa-exclamation-circle"></i> Report / Complain
+                </button>
+                <div class="hidden md:flex items-center gap-2 text-sm text-slate-300 border-l border-slate-700 pl-4">
+                    <i class="fas fa-user-graduate text-emerald-400"></i>
+                    <span>Student ID: 211-35-XXXX</span>
+                </div>
+                <a href="auth.html" class="text-slate-400 hover:text-white text-sm" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Authority Notice & Today's Live Discounts Banner -->
+    <div class="bg-slate-800 text-white border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold">Campus Surrounding Dining & Hygiene Directory</h1>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Monitored by University Food Safety Committee • Updated Daily</p>
+                </div>
+                <!-- Search & Filter Bar -->
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3 top-3 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-input" onkeyup="filterRestaurants()" placeholder="Search restaurant or gate..." 
+                            class="pl-9 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 w-full sm:w-64">
+                    </div>
+                    <select id="safety-filter" onchange="filterRestaurants()" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-emerald-400">
+                        <option value="all">All Safety Status</option>
+                        <option value="safe">Verified Safe (Grade A)</option>
+                        <option value="observation">Under Observation</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Live Today's Discounts Strip -->
+            <div class="bg-slate-900/80 border border-emerald-500/30 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold px-2.5 py-1 rounded uppercase tracking-wider">
+                        <i class="fas fa-tags mr-1"></i> Today's Offers
+                    </span>
+                    <p class="text-xs sm:text-sm text-slate-200">
+                        <strong>Campus Dine (Gate 2):</strong> 15% Student Discount on Lunch Platter | <strong>Green Leaf Cafe:</strong> Free Drink with Chicken Khichuri
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content: Restaurant Monitoring Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-lg font-bold text-slate-800">Registered Restaurants Around Campus</h2>
+            <span class="text-xs text-slate-500">Showing verified inspection records</span>
+        </div>
+
+        <div id="restaurant-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Restaurant Card 1: Verified Safe -->
+            <div class="restaurant-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between" data-name="campus dine gate 2" data-status="safe">
+                <div>
+                    <div class="relative h-44 bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Restaurant" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                            <i class="fas fa-check-circle"></i> Grade A: Verified Safe
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-900/90 text-amber-400 text-xs font-bold px-2.5 py-1 rounded">
+                            15% OFF Today
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Campus Dine Restaurant</h3>
+                                <p class="text-xs text-slate-500 mt-0.5"><i class="fas fa-map-marker-alt text-sky-600 mr-1"></i> Gate 2, Opposite Main Academic Building</p>
+                            </div>
+                            <span class="bg-slate-100 text-slate-800 text-xs font-bold px-2 py-1 rounded border border-slate-200">
+                                ⭐ 4.6 (120)
+                            </span>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Last Authority Inspection:</span>
+                                <span class="font-semibold text-emerald-700">28 Nov 2026 (Passed)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Hygiene & Kitchen Score:</span>
+                                <span class="font-semibold">92 / 100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
+                    <button onclick="openMenuModal('Campus Dine Restaurant')" class="text-xs font-semibold text-slate-700 hover:text-slate-900 py-1.5 bg-white border border-slate-300 rounded-lg transition">
+                        <i class="fas fa-utensils mr-1"></i> Menu
+                    </button>
+                    <button onclick="openMapModal('Campus Dine Restaurant - Gate 2')" class="text-xs font-semibold text-sky-700 hover:text-sky-900 py-1.5 bg-sky-50 border border-sky-200 rounded-lg transition">
+                        <i class="fas fa-map-marked-alt mr-1"></i> Map
+                    </button>
+                    <button onclick="openComplainModal('Campus Dine Restaurant')" class="text-xs font-semibold text-rose-700 hover:text-rose-900 py-1.5 bg-rose-50 border border-rose-200 rounded-lg transition">
+                        <i class="fas fa-flag mr-1"></i> Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Restaurant Card 2: Under Observation -->
+            <div class="restaurant-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between" data-name="mayer doa hotel north gate" data-status="observation">
+                <div>
+                    <div class="relative h-44 bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Restaurant" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                            <i class="fas fa-exclamation-triangle"></i> Under Observation
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Mayer Doa Hotel & Mess</h3>
+                                <p class="text-xs text-slate-500 mt-0.5"><i class="fas fa-map-marker-alt text-sky-600 mr-1"></i> North Gate Bazar Road</p>
+                            </div>
+                            <span class="bg-slate-100 text-slate-800 text-xs font-bold px-2 py-1 rounded border border-slate-200">
+                                ⭐ 3.5 (84)
+                            </span>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Last Authority Inspection:</span>
+                                <span class="font-semibold text-amber-700">01 Dec 2026 (Warning)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Hygiene & Kitchen Score:</span>
+                                <span class="font-semibold">68 / 100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
+                    <button onclick="openMenuModal('Mayer Doa Hotel & Mess')" class="text-xs font-semibold text-slate-700 hover:text-slate-900 py-1.5 bg-white border border-slate-300 rounded-lg transition">
+                        <i class="fas fa-utensils mr-1"></i> Menu
+                    </button>
+                    <button onclick="openMapModal('Mayer Doa Hotel - North Gate')" class="text-xs font-semibold text-sky-700 hover:text-sky-900 py-1.5 bg-sky-50 border border-sky-200 rounded-lg transition">
+                        <i class="fas fa-map-marked-alt mr-1"></i> Map
+                    </button>
+                    <button onclick="openComplainModal('Mayer Doa Hotel & Mess')" class="text-xs font-semibold text-rose-700 hover:text-rose-900 py-1.5 bg-rose-50 border border-rose-200 rounded-lg transition">
+                        <i class="fas fa-flag mr-1"></i> Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Restaurant Card 3: Verified Safe -->
+            <div class="restaurant-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between" data-name="green leaf cafe main gate" data-status="safe">
+                <div>
+                    <div class="relative h-44 bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80" alt="Restaurant" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                            <i class="fas fa-check-circle"></i> Grade A: Verified Safe
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-900/90 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded">
+                            Combo Offer
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Green Leaf Cafe</h3>
+                                <p class="text-xs text-slate-500 mt-0.5"><i class="fas fa-map-marker-alt text-sky-600 mr-1"></i> Main Gate, Beside Library</p>
+                            </div>
+                            <span class="bg-slate-100 text-slate-800 text-xs font-bold px-2 py-1 rounded border border-slate-200">
+                                ⭐ 4.8 (210)
+                            </span>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Last Authority Inspection:</span>
+                                <span class="font-semibold text-emerald-700">30 Nov 2026 (Passed)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Hygiene & Kitchen Score:</span>
+                                <span class="font-semibold">95 / 100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
+                    <button onclick="openMenuModal('Green Leaf Cafe')" class="text-xs font-semibold text-slate-700 hover:text-slate-900 py-1.5 bg-white border border-slate-300 rounded-lg transition">
+                        <i class="fas fa-utensils mr-1"></i> Menu
+                    </button>
+                    <button onclick="openMapModal('Green Leaf Cafe - Main Gate')" class="text-xs font-semibold text-sky-700 hover:text-sky-900 py-1.5 bg-sky-50 border border-sky-200 rounded-lg transition">
+                        <i class="fas fa-map-marked-alt mr-1"></i> Map
+                    </button>
+                    <button onclick="openComplainModal('Green Leaf Cafe')" class="text-xs font-semibold text-rose-700 hover:text-rose-900 py-1.5 bg-rose-50 border border-rose-200 rounded-lg transition">
+                        <i class="fas fa-flag mr-1"></i> Report
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL 1: Direct Authority Complain & Evidence Submission -->
+    <div id="complain-modal" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+                <h3 class="font-bold text-lg text-rose-700"><i class="fas fa-shield-virus mr-1.5"></i> Submit Food Safety Complain</h3>
+                <button onclick="closeModal('complain-modal')" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="submitComplain(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Select Restaurant</label>
+                    <input type="text" id="complain-res-name" required placeholder="Enter restaurant name" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Issue Category</label>
+                    <select class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                        <option>Stale / Spoiled Food (বাসি বা পচা খাবার)</option>
+                        <option>Unhygienic Kitchen / Environment (অস্বাস্থ্যকর পরিবেশ)</option>
+                        <option>Overcharging / Fake Discount (অতিরিক্ত দাম রাখা)</option>
+                        <option>Foreign Object in Food (খাবারে অনাকাঙ্ক্ষিত বস্তু)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Complain Details</label>
+                    <textarea rows="3" required placeholder="Describe what happened..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Photo/Video Evidence (For Monitoring Team)</label>
+                    <input type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200">
+                </div>
+                <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 rounded-lg text-sm transition">
+                    Send Directly to University Authority
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Google Map Location Preview -->
+    <div id="map-modal" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+                <h3 id="map-title" class="font-bold text-base text-slate-800">Restaurant Location</h3>
+                <button onclick="closeModal('map-modal')" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-slate-200 h-64 bg-slate-100">
+                <iframe class="w-full h-full border-0" loading="lazy" allowfullscreen
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3648.358709172716!2d90.31756931536426!3d23.87689558984901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8ada2664e21%3A0x3c872fd17bc11ddb!2sDaffodil%20International%20University!5e0!3m2!1sen!2sbd!4v1670000000000!5m2!1sen!2sbd">
+                </iframe>
+            </div>
+            <p class="text-xs text-slate-500 mt-3"><i class="fas fa-info-circle text-sky-600 mr-1"></i> Walking distance: ~3 mins from University Main Gate.</p>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Menu & Food Photos -->
+    <div id="menu-modal" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+                <h3 id="menu-title" class="font-bold text-base text-slate-800">Verified Food Menu</h3>
+                <button onclick="closeModal('menu-modal')" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <div>
+                        <p class="font-semibold">Student Lunch Package (Rice, Chicken, Dal)</p>
+                        <span class="text-xs text-emerald-600">Authority Price Cap Verified</span>
+                    </div>
+                    <span class="font-bold text-slate-900">৳ 90</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <div>
+                        <p class="font-semibold">Egg Khichuri Platter</p>
+                        <span class="text-xs text-slate-500">Freshly cooked</span>
+                    </div>
+                    <span class="font-bold text-slate-900">৳ 60</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                    <div>
+                        <p class="font-semibold">Chicken Tehari (Half)</p>
+                        <span class="text-xs text-amber-600">15% Discount Active</span>
+                    </div>
+                    <span class="font-bold text-slate-900">৳ 110</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating AI Chatbot Widget (From Use Case: Use Chatbot) -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <button onclick="toggleChatbot()" class="bg-slate-900 hover:bg-slate-800 text-white p-3.5 rounded-full shadow-xl flex items-center gap-2 border border-slate-700">
+            <i class="fas fa-robot text-emerald-400 text-lg"></i>
+            <span class="text-xs font-semibold hidden sm:inline">Campus Food Assistant</span>
+        </button>
+
+        <div id="chatbot-box" class="hidden absolute bottom-14 right-0 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white p-3.5 flex justify-between items-center">
+                <span class="text-xs font-bold"><i class="fas fa-robot text-emerald-400 mr-1.5"></i> Food Safety AI Helper</span>
+                <button onclick="toggleChatbot()" class="text-slate-400 hover:text-white text-xs"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chat-messages" class="p-3 h-52 overflow-y-auto space-y-2 text-xs bg-slate-50">
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200 text-slate-700">
+                    Hi! Ask me about today's safest restaurants, discounts, or how to report a food issue.
+                </div>
+            </div>
+            <form onsubmit="sendChat(event)" class="p-2 border-t border-slate-200 flex gap-1.5 bg-white">
+                <input type="text" id="chat-input" placeholder="Ask something..." class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none">
+                <button type="submit" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function filterRestaurants() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const status = document.getElementById('safety-filter').value;
+            const cards = document.querySelectorAll('.restaurant-card');
+
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name');
+                const cardStatus = card.getAttribute('data-status');
+                const matchesSearch = name.includes(query);
+                const matchesStatus = (status === 'all') || (cardStatus === status);
+                card.style.display = (matchesSearch && matchesStatus) ? 'flex' : 'none';
+            });
+        }
+
+        function openComplainModal(resName = '') {
+            document.getElementById('complain-res-name').value = resName;
+            document.getElementById('complain-modal').classList.remove('hidden');
+            document.getElementById('complain-modal').classList.add('flex');
+        }
+
+        function openMapModal(title) {
+            document.getElementById('map-title').textContent = title;
+            document.getElementById('map-modal').classList.remove('hidden');
+            document.getElementById('map-modal').classList.add('flex');
+        }
+
+        function openMenuModal(title) {
+            document.getElementById('menu-title').textContent = title + ' - Menu';
+            document.getElementById('menu-modal').classList.remove('hidden');
+            document.getElementById('menu-modal').classList.add('flex');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+        }
+
+        function submitComplain(e) {
+            e.preventDefault();
+            closeModal('complain-modal');
+            alert('Your complain & evidence have been sent directly to the University Monitoring Team! Ticket ID: #CMP-2026-89');
+        }
+
+        function toggleChatbot() {
+            document.getElementById('chatbot-box').classList.toggle('hidden');
+        }
+
+        function sendChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const box = document.getElementById('chat-messages');
+            if (!input.value.trim()) return;
+
+            box.innerHTML += `<div class="bg-slate-900 text-white p-2 rounded-lg ml-8">${input.value}</div>`;
+            const userText = input.value.toLowerCase();
+            input.value = '';
+
+            setTimeout(() => {
+                let reply = "Currently, Campus Dine (Gate 2) and Green Leaf Cafe have Grade-A safety status.";
+                if (userText.includes('discount') || userText.includes('offer')) {
+                    reply = "Today's active offer: 15% OFF at Campus Dine Restaurant for all students!";
+                }
+                box.innerHTML += `<div class="bg-white p-2 rounded-lg border border-slate-200 mr-6">${reply}</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 400);
+        }
+    </script>
+</body>
+</html>
