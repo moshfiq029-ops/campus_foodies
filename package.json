@@ -14,7 +14,27 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "lucide-react": "^1.70.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.1",
     "tailwindcss": "^4.3.5"
-  }
+  },
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moshfiq029-ops/campus_foodies.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/moshfiq029-ops/campus_foodies/issues"
+  },
+  "homepage": "https://github.com/moshfiq029-ops/campus_foodies#readme",
+  "description": ""
 }
